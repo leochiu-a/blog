@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { FeaturedStar } from "@/components/FeaturedStar";
 import { ArrowRightIcon } from "lucide-react";
 import type { Post } from "@/types/content";
 import { PostPreviewPanel, anchorNameFor } from "@/components/PostPreviewPanel";
@@ -22,7 +23,7 @@ function PostItem({ post, onPreview }: { post: Post; onPreview: (href: string | 
           a ✦ on the front of the title would otherwise push its card ~19px
           right of every other one. */}
       <div className="post-title" style={anchorNameFor(post.href)}>
-        {post.featured && <span className="mr-1.5 text-blog-accent">✦</span>}
+        {post.featured && <FeaturedStar />}
         <Link
           href={post.href}
           onPointerEnter={() => onPreview(post.href)}

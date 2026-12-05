@@ -845,6 +845,15 @@ input:-webkit-autofill:focus {
   animation-play-state: paused;
 }
 
+/* The featured ✦ twinkles: idle most of the cycle, then a quick swell and a
+   quarter turn. A four-point star looks the same after 90°, so the turn lands
+   back on the resting shape instead of snapping. inline-block because a
+   transform does nothing on an inline box. */
+.featured-star {
+  display: inline-block;
+  animation: featured-twinkle 4s ease-in-out infinite;
+}
+
 /* ===== Keyframes ===== */
 @keyframes fadeInDown {
   0% {
@@ -869,6 +878,22 @@ input:-webkit-autofill:focus {
   100% {
     background-color: transparent;
     box-shadow: 0 0 0 6px transparent;
+  }
+}
+@keyframes featured-twinkle {
+  0%,
+  70%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(1.35) rotate(45deg);
+    opacity: 0.7;
+  }
+  90% {
+    transform: scale(1) rotate(90deg);
+    opacity: 1;
   }
 }
 @keyframes rotateOrnament {
@@ -897,11 +922,13 @@ input:-webkit-autofill:focus {
    crossfades and the small hover scales stay: they are brief, user-initiated,
    and they are how the page answers a pointer. */
 @media (prefers-reduced-motion: reduce) {
-  /* Perpetual and unstoppable: two ornaments orbiting the toggle and three
-     rings behind the photo, forever. The rings only ever paused on :hover,
-     which no touch device has — so on a phone these never stopped at all.
+  /* Perpetual and unstoppable: two ornaments orbiting the toggle, the
+     featured ✦ twinkling, and three rings behind the photo, forever.
+     The rings only ever paused on :hover, which no touch device has — so on
+     a phone these never stopped at all.
      WCAG 2.2.2 wants motion over 5s to be pausable; here it simply ends. */
   .ornament,
+  .featured-star,
   .whirl-slow,
   .whirl-medium,
   .whirl-fast {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FeaturedStar } from "@/components/FeaturedStar";
 import { ArrowRightIcon } from "lucide-react";
 import type { IssueSummary } from "@/types/content";
 import { SectionRow } from "@/components/SectionRow";
@@ -36,7 +37,7 @@ export function NewsletterSection({ issues }: { issues: IssueSummary[] }) {
                   {/* Same ✦ a featured post gets, in the same place — on the
                       home page the two listings are read as one, so a marker
                       that means "start here" cannot mean two things. */}
-                  {issue.featured && <span className="mr-1.5 text-blog-accent">✦</span>}
+                  {issue.featured && <FeaturedStar />}
                   {issue.title}
                   {issue.draft && (
                     <span className="ml-2 inline-block rounded-sm border border-blog-accent/40 px-1.5 py-0.5 font-sans text-[10px] uppercase tracking-wide text-blog-accent">
