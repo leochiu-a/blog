@@ -1,6 +1,6 @@
 ---
-title: "怎麼設計上百個工具的 MCP？看 Stripe、Atlassian、Cloudflare 怎麼做架構設計"
-subtitle: "只留少數工具常駐，其他等 model 需要時再找"
+title: "如何設計上百個工具的 MCP？拆解 Stripe、Atlassian 等大廠的架構設計"
+subtitle: "用「預加載 + 動態檢索」與讀寫分離，避免大量 Tool Schema 塞爆 context"
 description: "MCP server 的工具一多，定義就會吃掉大半 context，model 也更容易選錯。整理 Stripe、Atlassian、GitHub、Cloudflare 只讓少數工具常駐的做法，以及我們的後台 MCP 改用 find → describe → read 之後，預加載 tools 從 613 KB 降到 255 KB。"
 datetime: "2026-12-05"
 readTime: "5 min"
