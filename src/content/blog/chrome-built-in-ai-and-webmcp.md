@@ -1,5 +1,5 @@
 ---
-title: "Chrome Built-in AI 與 WebMCP 如何重塑 Web 體驗？"
+title: "WebMCP 與 Chrome Built-in AI 是什麼？前端開發者該怎麼用"
 subtitle: "拆解 Yahoo 落地個案、兩大前端新 API，以及開發者現在該如何佈局"
 description: "WebMCP 是什麼？Chrome Built-in AI（Gemini Nano、Prompt API）又能做什麼？從 Yahoo 奇摩拍賣把上架時間從 20 分鐘壓到 2 分鐘的個案出發，整理兩者各自解決什麼問題、可以怎麼組合，以及我認為值得先落地的方向。"
 datetime: "2026-08-30"
@@ -13,11 +13,28 @@ tags: ["Built-in AI", "WebMCP", "Gemini Nano", "Prompt API", "AI Agent", "Web Pl
 
 ## 前言
 
-最近在關注 Chrome 的兩項新技術：Built-in AI 和 WebMCP。
+最近在關注 Chrome 的兩項新技術，WebMCP 和 Built-in AI。
 
-**Chrome Built-in AI 是一組讓網頁直接呼叫瀏覽器內建模型（Gemini Nano）的 JavaScript API**，推論在使用者裝置上完成，不需要後端、不計 token、資料也不用離開瀏覽器，它解決的是「每一次推論都要計較 Token 花費」的問題。
+**WebMCP 是一組讓網站主動向 AI agent 宣告「我支援哪些操作、需要哪些參數」的瀏覽器 API**，目前是 Chrome 149 開始的 origin trial。它解決的是 Agent 操作網站的崩潰體驗。現在 Agent 只能通靈讀 DOM、截圖模擬點擊，又慢又容易壞。WebMCP 讓網站直接告訴 Agent 有哪些 tool 可以用，例如電商網站可以把「搜尋商品」宣告成一個 tool：
 
-**WebMCP 則是一組讓網站主動向 AI agent 宣告「我支援哪些操作、需要哪些參數」的瀏覽器 API**，目前是 Chrome 149 開始的 origin trial。它解決的是 Agent 操作網站的崩潰體驗。現在 Agent 只能通靈讀 DOM、截圖模擬點擊，又慢又容易壞。WebMCP 讓網站直接告訴 Agent：「這是我支援的 Tool，你照著呼叫就好。」
+```js
+await document.modelContext.registerTool({
+  name: "search_products",
+  description: "依關鍵字搜尋商品，回傳符合條件的商品清單",
+  inputSchema: {
+    type: "object",
+    properties: { keyword: { type: "string" } },
+    required: ["keyword"],
+  },
+  execute: async ({ keyword }) => JSON.stringify(await searchProducts(keyword)),
+});
+```
+
+Agent 看到這個 tool 就能直接帶參數呼叫，不用再去猜畫面上哪個輸入框是搜尋欄。
+
+<Figure src="/blog-images/chrome-built-in-ai-and-webmcp-agent-steps.webp" alt="WebMCP 前後對比流程圖。上排是沒有 WebMCP 時，agent 依序截圖、讀 DOM、猜哪個是搜尋欄、模擬點擊，猜錯就重來；下排是有 WebMCP 時，網站用 registerTool 宣告 tool 與參數，瀏覽器把 tool 交給 agent，agent 直接呼叫 search_products，網站在 execute 裡回傳結果" width={1904} height={862} />
+
+**Chrome Built-in AI 則是一組讓網頁直接呼叫瀏覽器內建模型（Gemini Nano）的 JavaScript API**，推論在使用者裝置上完成，不需要後端、不計 token、資料也不用離開瀏覽器，它解決的是「每一次推論都要計較 Token 花費」的問題。
 
 Built-in AI 讓網頁不用後端就能跑模型，WebMCP 讓網頁可以被 agent 呼叫。
 
