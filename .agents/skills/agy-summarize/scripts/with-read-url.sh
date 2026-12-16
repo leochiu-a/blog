@@ -30,5 +30,5 @@ with open(path, "w", encoding="utf-8") as f:
 PY
 
 ~/.local/bin/agy -p "$(cat "$prompt_file")" \
-  --model "${AGY_MODEL:-gemini-3.8-flash-high}" \
+  --model "${AGY_MODEL:-gemini-4-hydrogen-high}" \
   --print-timeout "${AGY_TIMEOUT:-8m}" > "$out_file"

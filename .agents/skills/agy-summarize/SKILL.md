@@ -28,12 +28,13 @@ and has no CLI entry point.
 Non-interactive form, and the model Leo prefers:
 
 ```bash
-~/.local/bin/agy -p "$(cat prompt.txt)" --model gemini-3.8-flash-high --print-timeout 8m
+~/.local/bin/agy -p "$(cat prompt.txt)" --model gemini-4-hydrogen-high --print-timeout 8m
 ```
 
-`agy models` lists the rest (Gemini 3.1 Pro, Codex, GPT-OSS). Ask for a
-different one only if Leo names it — Flash 3.8 High is the default here because
-it is the register he picked.
+`agy models` lists what is available; right now that is only Gemini 4 Hydrogen at
+four effort levels (low, medium, high, xhigh). Use a different one only if Leo
+names it. Models get retired: if the run fails with "invalid model selection",
+check `agy models` and update the name here and in `scripts/with-read-url.sh`.
 
 A run over ~10 URLs takes several minutes, so send it to the background rather
 than blocking a foreground call.
@@ -87,9 +88,9 @@ Stage 2's prompt needs, every time:
   verbatim, with "一個字都不能改，只重寫介紹段落".
 - **Structure per item**: 第一句給框架 → 最強的那一個事實 → 判斷. And that at a
   200-character budget it must pick one fact, not squeeze in all of them.
-- **Uneven heat**: "十一則的熱度不要一樣，最推薦的要說出來，可以跳過的就說可以跳過."
-  Left alone it gives every item the same enthusiasm, which is what kills a
-  curated letter.
+- **No reading advice**: never tell readers who should read an item or who can
+  skip it (「有碰 X 的話一定要看，沒寫 X 可以跳過」). Leo asked for these to be
+  avoided. Open on what happened; he adds his own recommendation where he has one.
 - **The ban list** (it invents new ones each round, so keep extending it):
   本文探討、本文解析、快速導覽、深入淺出、大幅、無痛、極佳、寶貴、釋放潛能、
   鉅細靡遺、耐人尋味、觸動人心、認知重塑.
