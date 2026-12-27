@@ -56,6 +56,7 @@ next-env.d.ts
 # cannot re-include a path under an excluded directory, hence /docs/* above.
 !/docs/adr/
 !/docs/newsletter-setup.md
+!/docs/page-views.md
 /.planning/
 /.migration/
 

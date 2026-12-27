@@ -1,9 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
+  "main": "worker.ts",
   "name": "blog",
   "compatibility_date": "2026-08-20",
   "compatibility_flags": ["global_fetch_strictly_public"],
+  "triggers": {
+    // 03:00 UTC: archives the day that ended three hours earlier. See
+    // docs/page-views.md.
+    "crons": ["0 3 * * *"],
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
@@ -25,6 +30,8 @@
       // asked for Issues and what state that request is in — Resend only ever
       // holds a projection of the confirmed addresses. See
       // docs/adr/0001-newsletter-subscriber-list-lives-in-d1.md.
+      //
+      // Also holds `page_views`, the long-term copy of Web Analytics.
       "binding": "NEWSLETTER_DB",
       "database_name": "blog-newsletter",
       "database_id": "b1ce9ac3-a7d5-4b8c-950e-b2486321c688",

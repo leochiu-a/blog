@@ -15,6 +15,10 @@ declare global {
     /** The Resend Segment holding the confirmed addresses. */
     RESEND_SEGMENT_ID: string;
     TURNSTILE_SECRET_KEY: string;
+    /** The Cloudflare account Web Analytics reports under. */
+    WEB_ANALYTICS_ACCOUNT_ID: string;
+    /** An API token with Account Analytics: Read, and nothing else. */
+    WEB_ANALYTICS_API_TOKEN: string;
   }
 }
 
