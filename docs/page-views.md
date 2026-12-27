@@ -25,6 +25,10 @@ To run it locally, put both values in `.dev.vars`, apply the migration with
 
 ## Reading it
 
+Run `pnpm dev` and open `/editor/page-views/` for the trend across all posts and
+for each one. It is a dev-only route that reads the deployed table through the
+Wrangler login on this machine. For anything it does not show, query the table.
+
 Every post, most read first:
 
 ```bash

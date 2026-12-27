@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Pin } from "lucide-react";
+import { ChartLineIcon, Pin } from "lucide-react";
 import { editorPath, type CollectionName } from "@/lib/editor/collections";
 import { parseDocument } from "@/lib/editor/document";
 import { readFlag, readText } from "@/lib/editor/frontmatter-fields";
@@ -191,7 +191,14 @@ export default async function EditorIndex() {
             header, and pushed to the same end of the bar — it is the one thing
             up here that leaves the writing behind, rather than one more item of
             editor navigation. */}
-        <DevSubscribersLink className="ms-auto" />
+        <Link
+          href="/editor/page-views"
+          className="ms-auto inline-flex items-center gap-1.5 text-muted-foreground underline decoration-muted-foreground/50 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+        >
+          <ChartLineIcon className="size-4" />
+          Page views
+        </Link>
+        <DevSubscribersLink />
       </header>
 
       <main className="mx-auto w-full max-w-[45.5rem] px-6 pb-16 pt-10">

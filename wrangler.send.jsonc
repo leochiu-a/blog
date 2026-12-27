@@ -1,13 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Read only by the dev-only editor, through `getPlatformProxy({ configPath })`
-  // in src/lib/newsletter/remote-env.ts: the Subscribers dashboard and the send.
+  // in src/lib/newsletter/remote-env.ts: the Subscribers and Page views dashboards
+  // and the send.
   //
   // A separate file rather than a named environment in wrangler.jsonc: a named
   // environment inherits no bindings, so it has to mirror every binding the
   // Worker declares or Wrangler warns that one is missing — and that mirror
   // silently falls behind the next time a binding is added. This file declares
-  // only what those two touch, so it is complete by construction.
+  // only what those three touch, so it is complete by construction.
   //
   // Nothing here is ever deployed. `main` and `compatibility_date` exist only
   // because Wrangler requires them to parse the file.
