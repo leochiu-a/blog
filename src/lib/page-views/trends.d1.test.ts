@@ -33,7 +33,7 @@ describe("page view trends", () => {
     expect(trends?.buckets).toHaveLength(30);
     expect(trends?.buckets[0]).toEqual({ from: "2026-11-27", to: "2026-11-27" });
     expect(trends?.buckets.at(-1)).toEqual({ from: "2026-12-26", to: "2026-12-26" });
-    expect(trends?.posts).toEqual([
+    expect(trends?.pages).toEqual([
       { path: "/blog/a/", views: 30, previousViews: 30, series: Array(30).fill(1) },
     ]);
   });
@@ -41,7 +41,7 @@ describe("page view trends", () => {
   it("does not compare with a window that is only partly archived", async () => {
     await seedDaily("/blog/a/", 59);
 
-    expect((await loadTrends(db, "30d"))?.posts[0].previousViews).toBeNull();
+    expect((await loadTrends(db, "30d"))?.pages[0].previousViews).toBeNull();
   });
 
   it("starts where the archive does, and keeps the newest week whole", async () => {
@@ -50,27 +50,35 @@ describe("page view trends", () => {
     const trends = await loadTrends(db, "1y");
 
     expect(trends?.buckets.at(-1)).toEqual({ from: "2026-12-20", to: "2026-12-26" });
-    expect(trends?.posts[0].series).toEqual([2, 7, 7]);
+    expect(trends?.pages[0].series).toEqual([2, 7, 7]);
   });
 
   it("puts every archived view in the all-time range", async () => {
     await seedDaily("/blog/a/", 500);
 
-    const post = (await loadTrends(db, "all"))?.posts[0];
+    const page = (await loadTrends(db, "all"))?.pages[0];
 
-    expect(post?.views).toBe(500);
-    expect(post?.previousViews).toBeNull();
+    expect(page?.views).toBe(500);
+    expect(page?.previousViews).toBeNull();
   });
 
-  it("ranks posts, fills quiet days with zero and leaves other pages out", async () => {
-    await seedDaily("/", 30);
-    await seedDaily("/blog/", 30);
+  it("ranks pages and fills quiet days with zero", async () => {
     await seedDaily("/blog/quiet/", 1);
     await seedDaily("/blog/busy/", 30);
 
-    const posts = (await loadTrends(db, "30d"))?.posts;
+    const pages = (await loadTrends(db, "30d"))?.pages;
 
-    expect(posts?.map((post) => post.path)).toEqual(["/blog/busy/", "/blog/quiet/"]);
-    expect(posts?.[1].series).toEqual([...Array(29).fill(0), 1]);
+    expect(pages?.map((page) => page.path)).toEqual(["/blog/busy/", "/blog/quiet/"]);
+    expect(pages?.[1].series).toEqual([...Array(29).fill(0), 1]);
+  });
+
+  it("counts the homepage, posts and the newsletter, and no other page", async () => {
+    const counted = ["/", "/blog/a/", "/newsletter/", "/newsletter/rd-1/"];
+    const left = ["/about/", "/blog/", "/newsletter/confirm/", "/newsletter/unsubscribe/"];
+    for (const path of [...counted, ...left]) await seedDaily(path, 1);
+
+    const pages = (await loadTrends(db, "30d"))?.pages;
+
+    expect(pages?.map((page) => page.path).toSorted()).toEqual(counted);
   });
 });

@@ -3,6 +3,7 @@ import { XIcon } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { remoteEnv } from "@/lib/newsletter/remote-env";
 import { loadTrends, RANGES, type Range, type Trends } from "@/lib/page-views/trends";
+import { reachableIssues } from "@/lib/issues";
 import { reachablePosts } from "@/lib/posts";
 import { cn } from "@/lib/utils";
 import { formatBucket, formatCount } from "./format";
@@ -13,14 +14,19 @@ import { ViewsChart } from "./ViewsChart";
 
 const DEFAULT_RANGE: Range = "30d";
 
-const titles = new Map(reachablePosts.map((post) => [`/blog/${post.slug}/`, post.title]));
+const titles = new Map([
+  ["/", "首頁"],
+  ["/newsletter/", "電子報列表"],
+  ...reachablePosts.map((post) => [`/blog/${post.slug}/`, post.title] as const),
+  ...reachableIssues.map((issue) => [`/newsletter/${issue.slug}/`, issue.title] as const),
+]);
 
-// A post since renamed or removed keeps its history, under its old path.
+// A page since renamed or removed keeps its history, under its old path.
 const titleOf = (path: string) => titles.get(path) ?? path;
 
 const sum = (numbers: number[]) => numbers.reduce((total, n) => total + n, 0);
 
-/** The dashboard's own URL; `path` narrows the chart to one post. */
+/** The dashboard's own URL; `path` narrows the chart to one page. */
 function hrefFor(range: Range, path?: string) {
   const query = new URLSearchParams({ range });
   if (path) query.set("path", path);
@@ -40,7 +46,7 @@ function Change({ views, previous }: { views: number; previous: number | null })
   );
 }
 
-/** The shape of one post's trend. Each is scaled to its own peak: the count beside it has the size. */
+/** The shape of one page's trend. Each is scaled to its own peak: the count beside it has the size. */
 function Sparkline({ series }: { series: number[] }) {
   const peak = Math.max(...series, 1);
   const points = series.map(
@@ -61,14 +67,14 @@ function Sparkline({ series }: { series: number[] }) {
 }
 
 function Dashboard({ trends, range, path }: { trends: Trends; range: Range; path?: string }) {
-  const { buckets, posts } = trends;
-  const shown = path ? posts.filter((post) => post.path === path) : posts;
-  const views = sum(shown.map((post) => post.views));
-  const comparable = shown.length > 0 && shown.every((post) => post.previousViews !== null);
-  const previous = comparable ? sum(shown.map((post) => post.previousViews ?? 0)) : null;
+  const { buckets, pages } = trends;
+  const shown = path ? pages.filter((page) => page.path === path) : pages;
+  const views = sum(shown.map((page) => page.views));
+  const comparable = shown.length > 0 && shown.every((page) => page.previousViews !== null);
+  const previous = comparable ? sum(shown.map((page) => page.previousViews ?? 0)) : null;
   const points = buckets.map((bucket, i) => ({
     ...bucket,
-    views: sum(shown.map((post) => post.series[i]!)),
+    views: sum(shown.map((page) => page.series[i]!)),
   }));
 
   return (
@@ -94,7 +100,7 @@ function Dashboard({ trends, range, path }: { trends: Trends; range: Range; path
 
       <section className="mt-4 rounded-lg border border-border p-5">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="text-sm text-muted-foreground">{path ? titleOf(path) : "所有文章"}</h2>
+          <h2 className="text-sm text-muted-foreground">{path ? titleOf(path) : "所有頁面"}</h2>
           {path && (
             <Link
               href={hrefFor(range)}
@@ -102,7 +108,7 @@ function Dashboard({ trends, range, path }: { trends: Trends; range: Range; path
               className="inline-flex flex-none items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <XIcon className="size-4" aria-hidden="true" />
-              看所有文章
+              看所有頁面
             </Link>
           )}
         </div>
@@ -145,38 +151,38 @@ function Dashboard({ trends, range, path }: { trends: Trends; range: Range; path
       <table className="mt-10 w-full text-sm">
         <thead className="text-left text-xs text-muted-foreground">
           <tr>
-            <th className="pb-2 font-normal">文章</th>
+            <th className="pb-2 font-normal">頁面</th>
             <th className="hidden pb-2 pl-6 font-normal sm:table-cell">趨勢</th>
             <th className="pb-2 pl-6 text-right font-normal">瀏覽</th>
             {comparable && <th className="pb-2 pl-6 text-right font-normal">變化</th>}
           </tr>
         </thead>
         <tbody>
-          {posts.map((post) => (
+          {pages.map((page) => (
             <tr
-              key={post.path}
+              key={page.path}
               className={cn(
                 "relative border-t border-border transition-colors hover:bg-muted/50",
-                post.path === path && "bg-muted/50",
+                page.path === path && "bg-muted/50",
               )}
             >
               <td className="py-3">
                 {/* `after` stretches the link over the row, so all of it is the target. */}
                 <Link
-                  href={hrefFor(range, post.path)}
-                  aria-current={post.path === path ? "true" : undefined}
+                  href={hrefFor(range, page.path)}
+                  aria-current={page.path === path ? "true" : undefined}
                   className="line-clamp-2 font-bold after:absolute after:inset-0"
                 >
-                  {titleOf(post.path)}
+                  {titleOf(page.path)}
                 </Link>
               </td>
               <td className="hidden py-3 pl-6 text-gold sm:table-cell">
-                <Sparkline series={post.series} />
+                <Sparkline series={page.series} />
               </td>
-              <td className="py-3 pl-6 text-right tabular-nums">{formatCount(post.views)}</td>
+              <td className="py-3 pl-6 text-right tabular-nums">{formatCount(page.views)}</td>
               {comparable && (
                 <td className="whitespace-nowrap py-3 pl-6 text-right tabular-nums text-muted-foreground">
-                  <Change views={post.views} previous={post.previousViews} />
+                  <Change views={page.views} previous={page.previousViews} />
                 </td>
               )}
             </tr>

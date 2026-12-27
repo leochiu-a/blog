@@ -13,13 +13,21 @@ export const RANGES = {
 
 export type Range = keyof typeof RANGES;
 
+/**
+ * The homepage, posts, and the newsletter's archive and Issues. The two pages a
+ * subscriber is sent to by a link in an email are plumbing, not reading.
+ */
+const WRITING = `path = '/' OR path LIKE '/blog/_%' OR (
+  path LIKE '/newsletter/%' AND path NOT IN ('/newsletter/confirm/', '/newsletter/unsubscribe/')
+)`;
+
 export interface Bucket {
   /** First and last UTC day covered, `YYYY-MM-DD`; the same day in a daily range. */
   from: string;
   to: string;
 }
 
-export interface PostTrend {
+export interface PageTrend {
   path: string;
   views: number;
   /** Views in the window just before this one; null when it is not all archived. */
@@ -31,12 +39,12 @@ export interface PostTrend {
 export interface Trends {
   buckets: Bucket[];
   /** Most viewed first. */
-  posts: PostTrend[];
+  pages: PageTrend[];
 }
 
 const toDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
-/** Views per post over `range`, or null while the archive is still empty. */
+/** Views per page over `range`, or null while the archive is still empty. */
 export async function loadTrends(db: D1Database, range: Range): Promise<Trends | null> {
   const archive = await db
     .prepare("SELECT MIN(day) AS first, MAX(day) AS last FROM page_views")
@@ -64,29 +72,29 @@ export async function loadTrends(db: D1Database, range: Range): Promise<Trends |
            ELSE CAST((julianday(day) - julianday(?1)) / ?2 AS INTEGER)
          END AS bucket
        FROM page_views
-       WHERE day >= ?3 AND path LIKE '/blog/_%'
+       WHERE day >= ?3 AND (${WRITING})
        GROUP BY path, bucket`,
     )
     .bind(toDay(start), bucketDays, toDay(previousStart))
     .all<{ path: string; views: number; bucket: number }>();
 
-  const posts = new Map<string, PostTrend>();
+  const pages = new Map<string, PageTrend>();
   for (const { path, views, bucket } of results) {
-    let post = posts.get(path);
-    if (!post) {
-      post = {
+    let page = pages.get(path);
+    if (!page) {
+      page = {
         path,
         views: 0,
         previousViews: comparable ? 0 : null,
         series: Array<number>(bucketCount).fill(0),
       };
-      posts.set(path, post);
+      pages.set(path, page);
     }
     if (bucket === -1) {
-      post.previousViews = views;
+      page.previousViews = views;
     } else {
-      post.series[bucket] = views;
-      post.views += views;
+      page.series[bucket] = views;
+      page.views += views;
     }
   }
 
@@ -95,6 +103,6 @@ export async function loadTrends(db: D1Database, range: Range): Promise<Trends |
       const from = start + i * bucketDays * DAY_MS;
       return { from: toDay(from), to: toDay(from + (bucketDays - 1) * DAY_MS) };
     }),
-    posts: [...posts.values()].sort((a, b) => b.views - a.views),
+    pages: [...pages.values()].sort((a, b) => b.views - a.views),
   };
 }
