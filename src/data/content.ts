@@ -62,6 +62,13 @@ export const projects: Project[] = [
     video: "/images/projects/code-reel.mp4",
   },
   {
+    title: "Experiments",
+    description: "Motion and WebGL studies, each built as its own small site.",
+    live: "https://experiments.leochiu.com",
+    github: "https://github.com/leochiu-a/experiments",
+    image: "/images/projects/experiments.webp",
+  },
+  {
     title: "voice-diary",
     description:
       "A self-hosted voice diary: write or just talk, and every voice note is transcribed to text.",
