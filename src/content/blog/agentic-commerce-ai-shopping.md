@@ -1,8 +1,9 @@
 ---
-title: "讓 AI 幫你下單是趨勢嗎？Agentic Commerce 的現況"
+title: "Agentic Commerce 是趨勢嗎？讓 AI 幫你下單的現況"
 subtitle: "大家都用 AI 挑商品，但很少人讓它付錢"
-description: "截至 2026 年 12 月，Google、OpenAI、Amazon、Walmart、Shopify、Meta、Anthropic 在 agentic commerce 各做了什麼？整理 agent 交易量的真實數字、OpenAI 收掉 Instant Checkout 的原因、Amazon 和 Walmart 相反的選擇，以及目前卡住的介面和責任歸屬問題。"
+description: "Agentic commerce 是讓 AI agent 幫你找商品、比價，再直接下單。2026 年 Q3，agent 下的單估計只佔美國電商訂單的 0.68%。這篇整理 OpenAI 為什麼收掉 Instant Checkout、Google 怎麼推 UCP、Amazon 和 Walmart 各自的做法，還有 agent 買錯該誰負責。"
 datetime: "2026-12-27"
+updated: "2026-12-30"
 readTime: "10 min"
 category: "professional"
 tags: ["Agentic Commerce", "UCP", "ACP", "電商", "AI Agent"]
@@ -11,7 +12,7 @@ ogImage: "/blog-images/agentic-commerce-ai-shopping-hero.webp"
 
 <Figure src="/blog-images/agentic-commerce-ai-shopping-hero.webp" alt="線條插畫，白底配橘色點綴。左邊一個機器人站在長桌後面，手上舉著一包商品，桌上擺滿球鞋、背包、雨傘、安全帽、水壺和紙箱。右邊一個人坐在椅子上抱著胸，皺眉看著機器人，腿上放著一個扣起來的橘色零錢包。" width={2720} height={1530} hero />
 
-2026 年 9 月到 12 月，Meta 推出會幫你買東西的 Muse，Anthropic 推出 Claude Duet，Walmart 允許外部 agent 進來使用，Google 上線 Universal Cart，TikTok 推 Buy Direct，Shopify 讓瀏覽器裡的 agent 可以直接操作結帳頁，OpenAI 也推出了 ChatGPT Wallet。
+2026 年 9 月到 12 月，Meta 推出會幫你買東西的 Muse，Anthropic 推出 Claude Duet，Walmart 允許外部 agent 進來使用，Google 上線 Universal Cart，TikTok 推 Buy Direct，Shopify 用 [WebMCP](/blog/chrome-built-in-ai-and-webmcp/) 讓瀏覽器裡的 agent 可以直接操作結帳頁，OpenAI 也推出了 ChatGPT Wallet。
 
 幾乎每週都有一家大公司宣布 Agentic Commerce 的新東西。
 
@@ -25,9 +26,22 @@ Uber 萬聖節那一週處理了大約 3.2 億趟行程和訂單，但是 agent 
 
 這篇整理到 2026 年 12 月底為止：
 
+- Agentic Commerce 是什麼？
 - agent 交易的現況
 - 大公司做了哪些 Agentic Commerce 的策略？
 - Agentic Commerce 現在卡在哪裡？
+
+---
+
+## Agentic Commerce 是什麼？
+
+Agentic commerce 就是讓 AI agent 幫你找商品、比價，甚至直接下單。
+
+[Stripe](https://stripe.com/guides/agentic-commerce) 的定義比較寬，agent 幫你找商品、比價就算，不一定要幫你買。
+
+[Visa](https://corporate.visa.com/en/sites/visa-perspectives/innovation/what-is-agentic-commerce.html) 的定義是 agent 除了找商品、比價，還要能在你設定的規則內幫你付款。
+
+這篇文章看的是「真正有付款的 agent」，如果只是在 ChatGPT 裡找到商品，再自己到商家網站付錢，我會放到後面的「AI 導流」講。
 
 ---
 
@@ -66,7 +80,7 @@ Adyen [告訴 CNBC](https://www.cnbc.com/2026/12/03/black-friday-ai-agent-sales.
 
 電商數據公司 Triple Whale 的數字更低，它追蹤的 Shopify 品牌在這四天有 3,511 萬張訂單，[agent 只下了 5,708 張](https://nohacks.co/blog/ai-black-friday-2026)，大約每 6,150 張才有 1 張。
 
-<Figure src="/blog-images/agentic-commerce-ai-shopping-black-friday.webp" alt="點陣圖，標題是黑五到網路星期一，大約每 6,150 張訂單有 1 張是 agent 下的。6,150 個灰點代表一般訂單，其中只有一個橘點是 agent 下的訂單。" width={1800} height={876} caption="資料來源：Triple Whale 追蹤的 Shopify 品牌，2026 年 11 月 27 日到 30 日" />
+<Figure src="/blog-images/agentic-commerce-ai-shopping-black-friday.webp" alt="點陣圖，標題是黑五到網路星期一，每 6,150 張訂單大約只有 1 張來自 agent。6,150 個點代表訂單，其中只有一個橘點是 agent 下的訂單。" width={1800} height={876} caption="資料來源：Triple Whale 追蹤的 Shopify 品牌，2026 年 11 月 27 日到 30 日" />
 
 [Salesforce](https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/) 說，11 月 24 日到 30 日這一週，AI 和 agent 影響了全球 775 億美元的線上消費，將近四分之一。這個數字算的是「受 AI 影響」的消費，不是 agent 下的單，所以才會跟 Adyen 差這麼多。
 
@@ -103,7 +117,7 @@ agent 訂單長得很快，但基數很小，佔比還是不到 1%，這個速�
 
 ## Google 加碼、OpenAI 換方向：Universal Cart 與 ChatGPT 結帳
 
-### OpenAI 收掉了 ChatGPT 裡的結帳
+### OpenAI 為什麼收掉 ChatGPT 的 Instant Checkout
 
 OpenAI 和 Stripe 在 2025 年 9 月推出 Instant Checkout 和 ACP（Agentic Commerce Protocol），讓使用者在 ChatGPT 對話裡直接買 Etsy、Shopify 的商品。2026 年 3 月，OpenAI [縮減了這個功能](https://techround.co.uk/news/%E2%81%A0openai-scales-instant-checkout-feature-commerce/)，改成到商家的 app 或網站完成購買，官方說法是初版不夠彈性。
 
@@ -202,7 +216,7 @@ Google 在 2025 年 12 月發表 [A2UI](https://developers.googleblog.com/en/int
 
 到了結帳這一步，UCP 的 [Embedded Checkout](https://ucp.dev/specification/shopping/checkout/embedded/) 可以把商家自己的結帳畫面嵌進 agent 的介面，使用者不用離開對話，看到的還是商家做的結帳頁。
 
-讓 agent 產生畫面的做法現在分成好幾派，我在 [Instagram 的這篇貼文](https://www.instagram.com/p/DhSXXOek8yc/)比較過 AG-UI、A2UI、json-render 和 MCP Apps。不過就算畫面補齊了，agent 還是要比使用者自己打開 app 更省事，大家才有理由換過去。
+讓 agent 產生畫面的做法現在分成好幾派，我在 [Instagram 的這篇貼文](https://www.instagram.com/p/DhSXXOek8yc/)比較過 AG-UI、A2UI、json-render 和 MCP Apps，MCP Apps 的實際畫面可以看[後台 MCP 那篇文章](/blog/admin-panel-mcp-and-webmcp/)。不過就算畫面補齊了，agent 還是要比使用者自己打開 app 更省事，大家才有理由換過去。
 
 ### agent 買錯誰負責
 
@@ -250,6 +264,8 @@ Forter 看到的 agent 訂單是去年旺季的 205 倍，大公司的協定、�
 
 **官方公告與平台文件**
 
+- [Stripe：Guide to agentic commerce](https://stripe.com/guides/agentic-commerce)
+- [Visa：What is Agentic Commerce?](https://corporate.visa.com/en/sites/visa-perspectives/innovation/what-is-agentic-commerce.html)
 - [Google：Universal Cart launch](https://blog.google/products-and-platforms/products/shopping/universal-cart-launch/)
 - [Walmart：Making It Possible for Agents to Shop on Behalf of Customers](https://corporate.walmart.com/news/2026/10/Making-It-Possible-for-Agents-to-Shop-on-Behalf-of-Customers)
 - [Walmart Agentic Access Terms](https://www.walmart.com/help/article/walmart-agentic-access-terms/d048fc229d7549738d7c05a4317e24d7)

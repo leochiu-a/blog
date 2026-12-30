@@ -232,7 +232,7 @@ Claude 打的不是內部 API，而是 Cloudflare 公開的 [GraphQL Analytics A
 
 之後還會再寫另外一篇，探討使用者操作的網頁會不會 MCP 化？或是 AI 會不會取代既有的網頁流程？
 
-在 AI 爆發之後，有些人會說會不會 web 已經死亡，用 AI 來購物會不會是一個趨勢？這會是跟後臺不一樣的出發點，但也是很值得探討的議題。
+在 AI 爆發之後，有些人會說會不會 web 已經死亡，用 AI 來購物會不會是一個趨勢？這會是跟後臺不一樣的出發點，但也是很值得探討的議題。後來我把 AI 購物寫成了另一篇文章，整理 [Agentic Commerce 的現況](/blog/agentic-commerce-ai-shopping/)。
 
 ---
 
