@@ -1,5 +1,5 @@
 ---
-title: RD#6 agent 的 PR，合併之後
+title: RD#6 AI 的 PR 開太大了
 subtitle: 28 天內被修補或 revert 的比例是人寫的兩倍，差距大多來自 PR 太大
 description: RD#6 —— 8.4 萬個 PR 的合併後追蹤、Miro 用 30 個工作天移除 Angular.js、Node.js 26 的 JSON.parse 重大漏洞、藏在 repo 設定檔裡的 AI Hulud、Cloudflare 預設分享網站動態，加上 Claude 5.6、Gemini Helium、Next.js 17 與 TypeScript 7.1。
 datetime: 2026-12-29T00:00:00+08:00
