@@ -93,6 +93,8 @@ agent 寫的 PR 合併之後，會不會比較容易出問題？
 
 作者的建議是，讓 agent 把 PR 控制在 500 行以內，CI 沒過就不要合併。
 
+另外，被修補不一定代表有 bug。作者用 AI 抽查，大約只有一半是真的缺陷。
+
 這份研究只能看出相關性，樣本也有 87% 來自 Claude Code，不能直接套用到每個團隊。
 
 ### [How Miro got rid of a 12-year-old Angular.js legacy in 30 working days](https://miro.com/articles/engineering/how-miro-got-rid-of-angular-in-thirty-working-days/)
