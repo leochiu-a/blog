@@ -1,5 +1,5 @@
 ---
-title: "Agentic Commerce 是趨勢嗎？讓 AI 幫你下單的現況"
+title: "Agentic Commerce 是趨勢嗎？有多少人會讓 AI 幫忙下單"
 subtitle: "大家都用 AI 挑商品，但很少人讓它付錢"
 description: "Agentic commerce 是讓 AI agent 幫你找商品、比價，再直接下單。2026 年 Q3，agent 下的單估計只佔美國電商訂單的 0.68%。這篇整理 OpenAI 為什麼收掉 Instant Checkout、Google 怎麼推 UCP、Amazon 和 Walmart 各自的做法，還有 agent 買錯該誰負責。"
 datetime: "2026-12-27"
