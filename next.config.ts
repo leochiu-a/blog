@@ -1,4 +1,5 @@
 import { networkInterfaces } from "node:os";
+import { resolve } from "node:path";
 import type { NextConfig } from "next";
 import { withContentCollections } from "@content-collections/next";
 import createMDX from "@next/mdx";
@@ -84,7 +85,13 @@ const withMDX = createMDX({
     // `.md` would otherwise be parsed as plain markdown, which silently drops
     // JSX — compile every post as MDX so components work regardless of extension.
     format: "mdx",
-    remarkPlugins: ["remark-frontmatter", "remark-gfm"],
+    remarkPlugins: [
+      "remark-frontmatter",
+      "remark-gfm",
+      // Gives every `Figure` a url hashed from its file. Absolute, because a
+      // relative path here is resolved from the post's folder, not this one.
+      resolve("src/lib/mdx/remark-import-figures.mjs"),
+    ],
     rehypePlugins: [
       "rehype-slug",
       // A link out of the site opens in a new tab; a link to another page of it

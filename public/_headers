@@ -16,8 +16,10 @@
 #
 # What this actually reaches is the requests that hit these paths directly: the
 # `<video>` sources in ProjectMedia, and the og:image / JSON-LD URLs crawlers
-# fetch. Every image rendered on a page goes through next/image instead, and
-# this rule does NOT reach it — @opennextjs/cloudflare replaces Next's image
+# fetch. A `Figure` in a post never does: it is a static import, hashed by
+# `src/lib/mdx/remark-import-figures.mjs`. The images still named by path, such
+# as the read-more thumbnails, go through next/image, and this rule does NOT
+# reach those — @opennextjs/cloudflare replaces Next's image
 # optimizer with its own handler, which sets a `Cache-Control` on the optimized
 # response only when the url is a `/_next/static/media` static import or when
 # the upstream header contains the literal string `immutable`. It never reads
