@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { isComposing } from "./ime";
 
 type Props = {
   /** For whatever needs to find the field on the page, like the contents tree. */
@@ -42,7 +43,7 @@ export function HeadingField({ id, value, onChange, onEnter, placeholder, classN
       placeholder={placeholder}
       onChange={(event) => onChange(event.target.value)}
       onKeyDown={(event) => {
-        if (event.key !== "Enter") return;
+        if (event.key !== "Enter" || isComposing(event)) return;
         event.preventDefault();
         onEnter();
       }}

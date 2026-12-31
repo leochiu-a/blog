@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { isComposing } from "./ime";
 
 /**
  * The picture an MDX block stands for, drawn where the published page draws it
@@ -120,10 +121,9 @@ function CaptionField({
         // Not while an input method is composing: the Enter that commits a
         // Chinese candidate arrives here too, and leaving on it would hand the
         // document a node selection that the committed text then replaces —
-        // the picture vanishes. Safari reports that keydown as keyCode 229
-        // with `isComposing` already false.
+        // the picture vanishes.
         onKeyDown={(event) => {
-          if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+          if (isComposing(event)) return;
           if (event.key !== "Escape" && !(event.key === "Enter" && !event.shiftKey)) return;
           event.preventDefault();
           setDraft(null);

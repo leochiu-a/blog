@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { XIcon } from "lucide-react";
+import { isComposing } from "./ime";
 
 type Props = {
   id?: string;
@@ -62,6 +63,7 @@ export function TagInput({ id, tags, onChange }: Props) {
           setDraft(event.target.value);
         }}
         onKeyDown={(event) => {
+          if (isComposing(event)) return;
           if (event.key === "Enter") {
             event.preventDefault();
             commit(draft);
