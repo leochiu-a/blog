@@ -1,9 +1,8 @@
 ---
-title: RD#6 Cloudflare 預設分享網站動態給 AI
-subtitle: agent 的 PR 超過 500 行的比例，大約是人寫的兩倍
+title: RD#6 Cloudflare 會預設分享網站動態給 AI
+subtitle: 大家都在想盡各種辦法從 AI 獲得流量
 description: RD#6 —— 8.4 萬個 PR 的合併後追蹤、Miro 用 30 個工作天移除 Angular.js、Node.js 26 的 JSON.parse 重大漏洞、藏在 repo 設定檔裡的 AI Hulud、Cloudflare 預設分享網站動態，加上 Claude 5.6、Gemini Helium、Next.js 17 與 TypeScript 7.1。
 datetime: 2026-12-29T00:00:00+08:00
-draft: true
 ---
 
 ## 最近寫的文章
@@ -12,15 +11,21 @@ draft: true
 
 *Leo Chiu*
 
-9 月到 12 月，幾乎每週都有一家大公司宣布 agent 購物的新功能。
+我很好奇 Agentic Commerce 究竟是不是趨勢，在 Muse、Dots、Duet 發布之後，大家會在社群上分享各種他們使用 agent 的方法，但是很少看到他們會分享怎麼讓 agent 購物。
 
-但是，實際用的人很少。Uber 在萬聖節那一週處理了大約 3.2 億趟行程和訂單，其中外部 agent 叫的車只有 4 趟。
+而且在發佈不久後，很多人都質疑這些自動化 agent 都有資安疑慮，不願意開放更多的權限給他們。
+
+我調查了一下，9 月到 12 月，幾乎每週都有一家大公司宣布 agent 購物的新功能。
+
+但是實際用 AI 付款的人很少，Uber 在萬聖節那一週處理了大約 3.2 億趟行程和訂單，其中外部 agent 叫的車只有 4 趟。
 
 我整理了各家公布的數字，還有 OpenAI 為什麼收掉 ChatGPT 裡的結帳。
 
-目前多數人只用 AI 挑商品，付款還是自己來。
+目前多數人還是只用 AI 挑選商品，最後付款還是會自己來。
 
-## 先檢查這幾件事
+2027 年要來了，很好奇 [Agentic Commerce](/blog/agentic-commerce-ai-shopping/) 明年會不會變成主流之一。
+
+## 近期發生的大事
 
 ### [Making sites using Cloudflare easier to find](https://blog.cloudflare.com/ai-discovery/)
 
@@ -28,13 +33,13 @@ draft: true
 
 Cloudflare 會開始把網站的動態，主動告訴搜尋引擎和 AI 服務。
 
-分享的內容包括有哪些公開頁面、能不能載入、最近有沒有改過，以及大概有多少人看。頁面上的文字和圖片不會分享，也不包含訪客的 IP 和 cookie。
+分享的內容包括有哪些公開頁面、能不能載入、最近有沒有改過，以及大概有多少人看。但是 Cloudflare 有說頁面上的文字和圖片不會分享給 AI，也不會包含訪客的 IP 和 cookie。
 
-這個設定預設是開啟的，所有方案都一樣。12 月 8 日之後的新網站已經生效，既有的網站從 1 月 15 日開始。
+要注意的是，這個設定預設是開啟的。12 月 8 日之後的新網站會自動生效，既有的網站會從 1 月 15 日開始生效。
 
-不想分享的話，在 1 月 15 日前到後台的 Agent Readiness → Overview，關掉「Share site and page insights」。
+如果不想分享給 AI 的話，在 1 月 15 日前到後台的 Agent Readiness → Overview，關掉「Share site and page insights」。
 
-另外，關掉它不等於擋爬蟲。原本允許的爬蟲還是會來，原本封鎖的也一樣進不來。
+另外，關掉它不等於阻擋爬蟲。原本允許的爬蟲還是進得來網站，原本封鎖的爬蟲也還是一樣進不來。
 
 ### [Node.js 26.15.1 fixes a critical vulnerability in JSON.parse](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)
 
@@ -42,9 +47,9 @@ Cloudflare 會開始把網站的動態，主動告訴搜尋引擎和 AI 服務�
 
 Node.js 26 的 `JSON.parse()` 有重大漏洞。攻擊者只要送一段特製的 JSON，就能讓服務當掉，甚至在伺服器上執行程式碼。
 
-用 `try/catch` 包起來沒有用，因為錯誤雖然接到了，記憶體已經壞掉。
+而用 `try/catch` 包起來也沒有用，因為錯誤雖然抓到了，但是記憶體已經髒掉。
 
-目前已知的攻擊程式要能執行程式碼，條件比較多，比如 API 會把收到的 JSON 原樣回傳，而且前面沒有 nginx 這類反向代理。但是，就算有 nginx，服務還是可能被弄當。
+目前已知的攻擊程式要能執行程式碼，條件比較多，比如 API 會把收到的 JSON 原樣回傳，而且前面沒有 nginx 這類反向代理。但是，就算有 nginx，服務還是可能被癱瘓。
 
 解法只有升級到 26.15.1。Node.js 22 和 24 不受影響。
 
@@ -52,11 +57,13 @@ Node.js 26 的 `JSON.parse()` 有重大漏洞。攻擊者只要送一段特製�
 
 *AIR · Shay Lempert、Ariel Shadkhan*
 
-以前的供應鏈攻擊，多半是把惡意程式藏在套件裡。這次藏在 AI agent 的設定檔。
+以前的供應鏈攻擊，多半是把惡意程式藏在套件裡，現在會藏在 AI agent 的設定檔。
 
-攻擊者用偷來的 GitHub token，把檔案塞進受害者自己的 repo。你用 Claude Code、Gemini CLI 或 Cursor 打開專案，按下信任之後，它就會執行一支偷帳密的程式。
+攻擊者用偷來的 GitHub token，把檔案塞進受害者自己的 repo。
 
-12 月 7 日那天，44 分鐘內有 345 個 repo 被植入。commit 還會沿用上一筆的訊息和日期，只看 log 很難發現。
+你用 Claude Code、Gemini CLI 或 Cursor 打開專案，按下信任 workspace 之後，它就會執行一支偷帳密的程式。
+
+12 月 7 日那天，44 分鐘內有 345 個 repo 被植入。
 
 可以先檢查 repo 裡有沒有 `.github/setup.js`，再看 `.claude/settings.json`、`.gemini/settings.json` 和 `.cursor/rules/setup.mdc`，有沒有你沒加過的內容。
 
@@ -68,7 +75,7 @@ Node.js 26 的 `JSON.parse()` 有重大漏洞。攻擊者只要送一段特製�
 
 作者某天收到 OpenAI 的通知，發現 API key 被盜用，帳單多了 40 美元。
 
-作者回頭查紀錄，最可疑的是一個月前，coding agent 讀了專案裡的 `.env`，裡面剛好有這把 key。它可能是在送往模型供應商的路上外洩的，不過作者也說，這一點沒辦法證明。
+作者回頭查紀錄，最可疑的是一個月前，coding agent 讀了專案裡的 `.env`，裡面剛好有這把 key。它可能是在送往模型供應商的路上外洩的，不過作者也說，這一點沒辦法證明，所以也不可能叫 OpenAI 退款。
 
 後來，作者把整台電腦整理了一遍，有幾項很容易照著做。
 
@@ -83,17 +90,19 @@ Node.js 26 的 `JSON.parse()` 有重大漏洞。攻擊者只要送一段特製�
 
 *Siddhant Khare*
 
-agent 寫的 PR 合併之後，會不會比較容易出問題？
+agent 寫的 PR 會不會比較容易出問題？
 
 作者追蹤了 200 個熱門的開源專案，總共 8.4 萬個 PR。28 天內被 revert 或修補的比例，agent 是 13.7%，人是 7.0%。
 
-不過，差距大多來自 PR 的大小。agent 的 PR 有 29% 超過 500 行，人寫的只有 15%。同一個專案、差不多大小的 PR 放在一起比，差距就剩下 1.1 個百分點。
+不過，差距大多來自 PR 的大小。
 
-還有一個結果跟直覺不同。agent 的 PR 有沒有人 review，出問題的比例差不多。CI 有通過的，則少了大約 2 個百分點。
+agent 的 PR 有 29% 超過 500 行，人寫的只有 15%。如果是比較同一個專案、差不多大小的 PR，差距就剩下 1.1%。
 
-作者的建議是，讓 agent 把 PR 控制在 500 行以內，CI 沒過就不要合併。
+而且 agent 的 PR 有沒有人 review，出問題的比例差不多。CI 有通過的，則少了大約 2%。
 
-另外，被修補不一定代表有 bug。作者用 AI 抽查，大約只有一半是真的缺陷。
+作者的建議是，讓 agent 把 PR 控制在 500 行以內。
+
+另外，agent review 出東西不一定代表有 bug，作者用 AI 抽查，大約只有一半是真的缺陷。
 
 這份研究只能看出相關性，樣本也有 87% 來自 Claude Code，不能直接套用到每個團隊。
 
@@ -101,23 +110,23 @@ agent 寫的 PR 合併之後，會不會比較容易出問題？
 
 *Miro · Ahmed El Gabri*
 
-Miro 想把 Angular.js 換成 React，花了六年都沒有收尾。今年夏天，一位工程師帶著 agent，用大約 30 個工作天做完了。
+Miro 這間公司想把 Angular.js 換成 React，花了六年都做不完。今年夏天，一位工程師帶著 agent，用大約 30 個工作天做完了。
 
-作者做的第一件事，是寫一支程式計算還剩下多少 Angular.js，只要數字變多，CI 就會失敗。這樣一來，舊程式碼只會越來越少。
+作者做的第一件事，是寫一支程式計算還剩下多少 Angular.js，只要數字變多，CI 就會失敗。這樣一來，就可以確保舊程式碼只會越來越少。
 
 準備刪除之前，作者先讓一批 agent 找出可以刪的程式碼，再派另一批去證明前一批是錯的。結果，19 個「可以安全刪除」的判斷，有 10 個被推翻。
 
-模型的費用大約 14,000 美元。每一個 PR 作者都親自看過，另外還有超過 50 位工程師幫忙 review。
+模型的費用大約 14000 美元，每一個 PR 作者都親自看過，另外還有超過 50 位工程師幫忙 review。
 
 ### [Testing for coding agents](https://addyo.substack.com/p/testing-for-coding-agents)
 
 *Addy Osmani*
 
-如果 agent 沒辦法檢查自己的成果，它覺得寫完了就會停下來，bug 要等你來找。
+Addy Osmani 之前在 Google，現在在 [**Anthropic**](https://www.anthropic.com/)，主要參與 **Claude Code** 相關工作。
 
-所以，測試寫得越好，能放心交給 agent 的工作就越多。
+在這篇文章他說如果 agent 沒辦法檢查自己的成果，最後就會淪落到讓工程師自己找 bug。所以，測試寫得越好，能放心交給 agent 的工作就越多。
 
-作者提醒，讓 agent 同時寫程式和測試，很可能兩邊一起錯。比如你說「超過 100 美元打九折」，它理解成「滿 100 美元」，測試照樣會通過。
+作者提醒，讓 agent 同時寫程式和測試，很可能兩邊會一起錯。比如你說「超過 100 美元打九折」，它理解成「滿 100 美元」，測試照樣會通過。
 
 比較好的做法是直接給它數字，像是「100 美元的訂單付 100，101 美元的付 90.90」，並且先看到測試失敗，再開始寫程式。
 
@@ -155,9 +164,9 @@ Chrome 團隊測試了 AI 寫前端的能力，平均只通過大約一半的檢
 
 最常見的問題，是瀏覽器已經有的功能，AI 還是用 JavaScript 自己寫一個。比如點擊外面就關閉的浮層，用 `popover` 就好，它卻會自己監聽點擊事件。
 
-安全性也要特別注意。在整套測試裡，只要沒有明講，模型就不會加上 CSP。
+安全性也要特別注意，在整套測試裡，只要沒有明講，模型就不會加上 CSP。
 
-Chrome 把這些規則做成一組 skill，叫做 Modern Web Guidance，裝了之後通過率大約是 90%。不過，題目和 skill 都是同一個團隊做的，這個數字參考就好。
+Chrome 把這些規則做成一組 skill，叫做 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance)，裝了之後通過率大約是 90%。不過，題目和 skill 都是同一個團隊做的，這個數字參考就好。
 
 ### [Deprecating webpack support as Next.js moves to Turbopack](https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack)
 
