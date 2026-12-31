@@ -165,7 +165,7 @@ export function issueEmail({
 ${subtitle ? `<p style="${SUBTITLE_STYLE}">${escapeHtml(subtitle)}</p>` : ""}
 </div>
 ${body.html}
-<p style="${READ_ONLINE_STYLE}"><a href="${issueUrl}" style="${READ_ONLINE_LINK_STYLE}">在瀏覽器閱讀這一期</a>。</p>`;
+<p style="${READ_ONLINE_STYLE}"><a href="${issueUrl}" style="${READ_ONLINE_LINK_STYLE}">在瀏覽器閱讀這一期</a></p>`;
 
   const footerHtml = subscriberFooterHtml(unsubscribeUrl);
 
